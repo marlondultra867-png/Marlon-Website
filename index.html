@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c70">
+  <meta name="description" content="A secure student grade and class record portal for Northwest Samar State University.">
+  <link rel="icon" href="data:,">
+  <title>Student Grade Management System | Northwest Samar State University</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" data-go="overview" aria-label="Northwest Samar State University home">
+        <span class="brand-seal" aria-hidden="true">N</span>
+        <span class="brand-copy"><strong>NSSU</strong><small>Academic Portal</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" data-view="calculator"><span class="nav-icon">⊞</span>Grade calculator</button>
+        <button class="nav-link" data-view="records"><span class="nav-icon">▤</span>Class records</button>
+        <button class="nav-link" data-view="instructor"><span class="nav-icon">♙</span>Instructor</button>
+        <button class="nav-link" data-view="student"><span class="nav-icon">◎</span>Student portal</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><span class="help-icon">i</span><div><strong>Need a hand?</strong><small>Contact your instructor for account access.</small></div></div>
+        <div class="sidebar-school">NORTHWEST SAMAR STATE UNIVERSITY<br><span>Academic year 2026–2027</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menu-button" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="page-title">Overview</strong></div>
+        <div class="topbar-right">
+          <span class="academic-pill"><span class="status-dot"></span>Academic year 2026–2027</span>
+          <span class="avatar" id="user-avatar">N</span>
+          <span class="topbar-name" id="user-label">Guest</span>
+          <button class="text-button hidden" id="logout-button">Sign out</button>
+        </div>
+      </header>
+
+      <section class="view welcome-view" id="welcome-view">
+        <div class="welcome-art" aria-hidden="true"><div class="art-circle"></div><div class="art-grid"></div><div class="art-mark">N</div></div>
+        <div class="welcome-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span> NORTHWEST SAMAR STATE UNIVERSITY</span>
+          <h1>Learning, measured.<br><span>Progress, celebrated.</span></h1>
+          <p>Welcome to your Student Grade Management System. A clear, secure place to follow academic progress, manage class records, and keep every achievement in view.</p>
+          <div class="welcome-actions"><button class="button button-primary button-large" id="enter-button">Enter website <span aria-hidden="true">→</span></button><span class="welcome-note">For students and faculty</span></div>
+          <div class="welcome-stats"><div><strong>20<span>%</span></strong><small>Quizzes</small></div><i></i><div><strong>20<span>%</span></strong><small>Activities</small></div><i></i><div><strong>60<span>%</span></strong><small>Major exams</small></div></div>
+        </div>
+        <div class="welcome-footer">KNOWLEDGE • INTEGRITY • SERVICE <span>EST. 1947</span></div>
+      </section>
+
+      <div id="workspace" hidden>
+        <section class="view" id="overview-view">
+          <div class="page-heading">
+            <div><span class="eyebrow">NORTHWEST SAMAR STATE UNIVERSITY</span><h1>Good day, <span id="greeting-name">there</span>.</h1><p>Your academic progress, all in one place.</p></div>
+            <button class="button button-primary" data-go="calculator"><span>＋</span> Calculate a grade</button>
+          </div>
+          <div class="welcome-banner"><div class="banner-text"><span class="banner-kicker">STUDENT GRADE MANAGEMENT SYSTEM</span><h2>Make every mark count.</h2><p>Simple, transparent grade tracking designed to help our students grow with confidence.</p><button class="banner-link" data-go="student">Visit the student portal <span>→</span></button></div><div class="banner-seal" aria-hidden="true"><div>N</div><small>NORTHWEST SAMAR<br>STATE UNIVERSITY</small></div></div>
+          <div class="section-title"><div><h2>Quick access</h2><p>Choose where you would like to go.</p></div></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-go="calculator"><span class="quick-icon icon-blue">∑</span><span><strong>Grade calculator</strong><small>Estimate a weighted final grade.</small></span><b>→</b></button>
+            <button class="quick-card" data-go="records"><span class="quick-icon icon-violet">▤</span><span><strong>Class records</strong><small>Review the instructor's class list.</small></span><b>→</b></button>
+            <button class="quick-card" data-go="instructor"><span class="quick-icon icon-green">♙</span><span><strong>Instructor dashboard</strong><small>Manage learners and grades.</small></span><b>→</b></button>
+            <button class="quick-card" data-go="student"><span class="quick-icon icon-amber">◎</span><span><strong>Student portal</strong><small>Securely view your own results.</small></span><b>→</b></button>
+          </div>
+          <div class="page-footnote">Northwest Samar State University <span>·</span> Student Grade Management System</div>
+        </section>
+
+        <section class="view" id="calculator-view" hidden>
+          <div class="page-heading"><div><span class="eyebrow">ACADEMIC TOOLS</span><h1>Grade calculator</h1><p>See how each component contributes to your final grade.</p></div></div>
+          <div class="two-column">
+            <div class="panel">
+              <div class="panel-heading"><div><h2>Enter your scores</h2><p>Enter one or more quiz and activity scores, separated by commas.</p></div><span class="panel-icon">∑</span></div>
+              <form id="calculator-form" class="form-grid">
+                <label class="field full"><span>Student name <em>(optional)</em></span><input name="name" type="text" maxlength="100" placeholder="e.g. Alex Santos"></label>
+                <label class="field"><span>Quiz scores <b>20%</b></span><input name="quizzes" type="text" inputmode="decimal" placeholder="e.g. 85, 90, 92" required><small>Scores from 0 to 100</small></label>
+                <label class="field"><span>Activity scores <b>20%</b></span><input name="activities" type="text" inputmode="decimal" placeholder="e.g. 88, 95" required><small>Scores from 0 to 100</small></label>
+                <label class="field"><span>Midterm exam <b>30%</b></span><input name="midterm" type="number" min="0" max="100" step="0.01" placeholder="0 – 100" required></label>
+                <label class="field"><span>Final exam <b>30%</b></span><input name="final" type="number" min="0" max="100" step="0.01" placeholder="0 – 100" required></label>
+                <div class="form-actions full"><button class="button button-primary" type="submit">Calculate grade <span>→</span></button><button class="button button-quiet" id="calculator-reset" type="reset">Clear</button></div>
+              </form>
+            </div>
+            <div class="result-panel" id="calculator-result"><div class="result-empty"><span class="result-empty-icon">↗</span><h2>Your result will appear here</h2><p>Enter all four grade components to calculate your weighted total and academic standing.</p><div class="weight-list"><span>Quizzes <b>20%</b></span><span>Activities <b>20%</b></span><span>Midterm exam <b>30%</b></span><span>Final exam <b>30%</b></span></div></div></div>
+          </div>
+          <div class="grading-note"><span>ⓘ</span><p><strong>Grade equivalent guide</strong> &nbsp; 1.00–3.00 is passing; 5.00 is failing. This demonstration uses the grade-equivalent bands listed in the project guide.</p></div>
+        </section>
+
+        <section class="view" id="records-view" hidden>
+          <div class="page-heading"><div><span class="eyebrow">FACULTY WORKSPACE</span><h1>Class records</h1><p>Search, review, and manage student grade records.</p></div><button class="button button-primary instructor-action" data-action="add-student" hidden><span>＋</span> Add student</button></div>
+          <div id="records-locked" class="locked-card"><span class="lock-icon">⌑</span><div><h2>Instructor access required</h2><p>Sign in as an instructor to view and manage class records.</p></div><button class="button button-primary" data-go="instructor">Instructor sign in <span>→</span></button></div>
+          <div id="records-content" hidden>
+            <div class="stats-grid">
+              <article class="stat-card"><span class="stat-icon stat-blue">♙</span><div><span>ENROLLED STUDENTS</span><strong id="stat-students">0</strong><small>Across all sections</small></div></article>
+              <article class="stat-card"><span class="stat-icon stat-green">✓</span><div><span>PASSING</span><strong id="stat-passing">0</strong><small id="stat-pass-rate">No grades entered</small></div></article>
+              <article class="stat-card"><span class="stat-icon stat-violet">▤</span><div><span>SUBJECTS</span><strong id="stat-subjects">0</strong><small>Available to manage</small></div></article>
+              <article class="stat-card"><span class="stat-icon stat-amber">◷</span><div><span>GRADED RECORDS</span><strong id="stat-graded">0</strong><small>With complete scores</small></div></article>
+            </div>
+            <div class="panel record-panel">
+              <div class="record-toolbar"><div><h2>Student gradebook</h2><p>Use a subject and section to focus the class list.</p></div><div class="toolbar-actions"><button class="button button-outline" data-action="manage-entities">Manage sections & subjects</button><button class="button button-outline" data-action="load-sample">Load sample data</button><button class="button button-danger-quiet" data-action="clear-records">Clear records</button></div></div>
+              <div class="table-filters"><label class="search-box"><span>⌕</span><input id="record-search" type="search" placeholder="Search name or student ID…" autocomplete="off"></label><label class="filter-field"><span>Subject</span><select id="subject-filter"></select></label><label class="filter-field"><span>Section</span><select id="section-filter"></select></label><label class="filter-field sort-field"><span>Sort by total</span><select id="sort-filter"><option value="desc">Highest to lowest</option><option value="asc">Lowest to highest</option></select></label></div>
+              <div class="table-scroll"><table><thead><tr><th>RANK</th><th>QUIZ AVG.</th><th>STUDENT</th><th>ACTIVITY AVG.</th><th>MIDTERM</th><th>FINAL EXAM</th><th>TOTAL GRADE</th><th>REMARKS</th><th>ACTIONS</th></tr></thead><tbody id="records-body"></tbody></table><div class="empty-state" id="records-empty" hidden><span>▤</span><strong>No student records yet</strong><p>Add a student or load sample data to start your class gradebook.</p></div></div>
+              <div class="table-footer"><span id="record-count">0 students</span><span>Weighted grade: quizzes 20% · activities 20% · midterm 30% · final 30%</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="instructor-view" hidden>
+          <div class="page-heading"><div><span class="eyebrow">FACULTY WORKSPACE</span><h1>Instructor dashboard</h1><p>Secure access to classes, student accounts, and academic records.</p></div><span class="secure-badge"><span>●</span> Secure faculty access</span></div>
+          <div class="auth-wrap" id="instructor-login-card"><div class="auth-card"><div class="auth-emblem">N</div><span class="eyebrow">FACULTY ACCESS</span><h2>Welcome back</h2><p>Sign in to manage your students and class records.</p><form id="instructor-login-form" class="auth-form"><label class="field"><span>Instructor username</span><input name="username" autocomplete="username" required placeholder="Enter your username"></label><label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label><div class="form-error" id="instructor-error" role="alert"></div><button class="button button-primary button-wide" type="submit">Sign in to dashboard <span>→</span></button></form><div class="auth-footnote"><span>▣</span> Instructor credentials are created on the first server launch.</div></div></div>
+          <div id="instructor-dashboard" hidden><div class="instructor-welcome"><div><span class="eyebrow">INSTRUCTOR WORKSPACE</span><h2>Classroom overview</h2><p>Keep your student roster and gradebook up to date.</p></div><button class="button button-primary" data-action="add-student">＋ Add student account</button></div><div class="stats-grid compact-stats"><article class="stat-card"><span class="stat-icon stat-blue">♙</span><div><span>STUDENTS</span><strong id="instructor-stat-students">0</strong><small>In the class roster</small></div></article><article class="stat-card"><span class="stat-icon stat-green">✓</span><div><span>PASSING</span><strong id="instructor-stat-passing">0</strong><small>Current class records</small></div></article><article class="stat-card"><span class="stat-icon stat-violet">▤</span><div><span>SUBJECTS</span><strong id="instructor-stat-subjects">0</strong><small>In your gradebook</small></div></article><article class="stat-card"><span class="stat-icon stat-amber">◷</span><div><span>SECTIONS</span><strong id="instructor-stat-sections">0</strong><small>Available to assign</small></div></article></div><div class="panel management-panel"><div class="panel-heading"><div><h2>Class management</h2><p>Use the gradebook to assign, update, and review scores by subject.</p></div></div><div class="management-actions"><button class="management-card" data-go="records"><span class="quick-icon icon-violet">▤</span><span><strong>Open class gradebook</strong><small>Search the roster and update subject grades.</small></span><b>→</b></button><button class="management-card" data-action="manage-entities"><span class="quick-icon icon-blue">⚙</span><span><strong>Manage classes</strong><small>Create and update subjects and sections.</small></span><b>→</b></button></div></div></div>
+        </section>
+
+        <section class="view" id="student-view" hidden>
+          <div class="page-heading"><div><span class="eyebrow">STUDENT WORKSPACE</span><h1>Student portal</h1><p>Your academic information is private to your student account.</p></div><span class="secure-badge"><span>●</span> Private student access</span></div>
+          <div class="auth-wrap" id="student-auth-wrap"><div class="auth-card student-auth-card"><div class="auth-emblem student-emblem">◎</div><span class="eyebrow">STUDENT ACCESS</span><h2 id="student-auth-title">Your progress, in view.</h2><p id="student-auth-description">Sign in with your Student ID to view your grades and academic performance.</p><div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login">Sign in</button><button class="auth-tab" data-auth-mode="register">Create account</button></div>
+            <form id="student-login-form" class="auth-form"><label class="field"><span>Student ID</span><input name="student_id" autocomplete="username" required placeholder="e.g. 2026-001"></label><label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label><div class="form-error" id="student-error" role="alert"></div><button class="button button-primary button-wide" type="submit">Sign in to student portal <span>→</span></button></form>
+            <form id="student-register-form" class="auth-form" hidden><label class="field"><span>Full name</span><input name="full_name" required maxlength="100" autocomplete="name" placeholder="Your full name"></label><label class="field"><span>Student ID</span><input name="student_id" required maxlength="30" autocomplete="username" placeholder="Your university Student ID"></label><label class="field"><span>Email address</span><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.edu.ph"></label><label class="field"><span>Program / course</span><input name="course" required maxlength="100" placeholder="e.g. BS Information Technology"></label><label class="field"><span>Section <em>(optional)</em></span><select name="section_id" id="register-section"><option value="">No section assigned</option></select></label><label class="field"><span>Password <em>(8 characters minimum)</em></span><input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Create a password"></label><label class="field"><span>Confirm password</span><input name="confirm_password" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter your password again"></label><div class="form-error" id="student-register-error" role="alert"></div><button class="button button-primary button-wide" type="submit">Create student account <span>→</span></button><small class="register-note">Your account is private. Grades are added by an instructor.</small></form><div class="auth-footnote"><span>▣</span> Your password is stored as a secure hash, never as plain text.</div></div></div>
+          <div id="student-dashboard" hidden><div id="student-profile"></div><div class="stats-grid compact-stats student-stats"><article class="stat-card"><span class="stat-icon stat-blue">▤</span><div><span>GRADED SUBJECTS</span><strong id="student-stat-subjects">0</strong><small>With complete scores</small></div></article><article class="stat-card"><span class="stat-icon stat-green">∑</span><div><span>GENERAL AVERAGE</span><strong id="student-stat-average">—</strong><small>Across graded subjects</small></div></article><article class="stat-card"><span class="stat-icon stat-violet">✦</span><div><span>ACADEMIC STANDING</span><strong class="standing-label" id="student-stat-standing">Awaiting grades</strong><small id="student-stat-remark">Your record will appear here</small></div></article></div><div class="panel record-panel"><div class="record-toolbar"><div><h2>Your subject grades</h2><p>Only records linked to your Student ID are shown.</p></div></div><div class="table-scroll"><table><thead><tr><th>SUBJECT</th><th>QUIZ AVG.</th><th>ACTIVITY AVG.</th><th>MIDTERM</th><th>FINAL EXAM</th><th>TOTAL GRADE</th><th>EQUIVALENT</th><th>REMARKS</th></tr></thead><tbody id="student-grades-body"></tbody></table><div class="empty-state" id="student-grades-empty" hidden><span>▤</span><strong>No grades available yet</strong><p>Your instructor has not added any grade records.</p></div></div></div></div>
+        </section>
+      </div>
+
+      <footer class="global-footer"><span>© 2026 Northwest Samar State University</span><span>Built for learning and academic growth</span></footer>
+    </main>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+  </div>
+
+  <dialog class="app-dialog" id="student-dialog"><form id="student-form" method="dialog"><div class="dialog-heading"><div><span class="eyebrow">STUDENT ROSTER</span><h2 id="student-dialog-title">Add student</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div><input type="hidden" name="student_pk"><div class="dialog-grid"><label class="field full"><span>Full name</span><input name="full_name" required maxlength="100" placeholder="Student's full name"></label><label class="field"><span>Student ID</span><input name="student_id" required maxlength="30" placeholder="e.g. 2026-001"></label><label class="field"><span>Email address</span><input name="email" type="email" required maxlength="254" placeholder="student@example.edu.ph"></label><label class="field"><span>Program / course</span><input name="course" required maxlength="100" placeholder="e.g. BS Information Technology"></label><label class="field"><span>Section</span><select name="section_id" id="student-section"><option value="">No section assigned</option></select></label><label class="field full" id="student-password-field"><span>Initial password <em>(8 characters minimum)</em></span><input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Set a temporary student password"></label></div><div class="form-error" id="student-form-error" role="alert"></div><div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog>Cancel</button><button class="button button-primary" type="submit" id="student-save-button">Add student</button></div></form></dialog>
+
+  <dialog class="app-dialog" id="grade-dialog"><form id="grade-form" method="dialog"><div class="dialog-heading"><div><span class="eyebrow">SUBJECT GRADE</span><h2 id="grade-dialog-title">Update grades</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div><input type="hidden" name="student_pk"><div class="dialog-grid"><label class="field full"><span>Subject</span><select name="subject_id" id="grade-subject" required></select></label><label class="field"><span>Quiz scores <b>20%</b></span><input name="quizzes" required placeholder="e.g. 85, 90, 92"></label><label class="field"><span>Activity scores <b>20%</b></span><input name="activities" required placeholder="e.g. 88, 95"></label><label class="field"><span>Midterm exam <b>30%</b></span><input name="midterm" type="number" min="0" max="100" step="0.01" required></label><label class="field"><span>Final exam <b>30%</b></span><input name="final" type="number" min="0" max="100" step="0.01" required></label></div><div class="grade-preview" id="grade-preview">Weighted total will appear here after you enter complete scores.</div><div class="form-error" id="grade-form-error" role="alert"></div><div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog>Cancel</button><button class="button button-primary" type="submit">Save grades</button></div></form></dialog>
+
+  <dialog class="app-dialog" id="entities-dialog"><form id="entity-form" method="dialog"><div class="dialog-heading"><div><span class="eyebrow">CLASS SETUP</span><h2>Sections & subjects</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div><div class="entity-tabs"><button type="button" class="entity-tab active" data-entity-type="sections">Sections</button><button type="button" class="entity-tab" data-entity-type="subjects">Subjects</button></div><input type="hidden" name="entity_type" value="sections"><div class="entity-add-row"><label class="field entity-input"><span id="entity-label">Section name</span><input name="entity_name" required maxlength="100" placeholder="e.g. BSIT 2A"></label><label class="field entity-input subject-code-field" hidden><span>Subject code</span><input name="entity_code" maxlength="30" placeholder="e.g. IT-201"></label><button class="button button-primary entity-add-button" type="submit">Add</button></div><div id="entity-list" class="entity-list"></div><div class="form-error" id="entity-error" role="alert"></div><div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog>Done</button></div></form></dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
